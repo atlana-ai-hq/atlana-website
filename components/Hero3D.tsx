@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import StillHero from "./StillHero";
 import { heroScroll } from "./scene/scroll";
+import { STILLS, type SceneVariant } from "./scene/variant";
 
 const Scene = dynamic(() => import("./scene/Scene"), { ssr: false });
 
@@ -27,7 +28,7 @@ function canRun3D(): boolean {
   }
 }
 
-export default function Hero3D() {
+export default function Hero3D({ variant = "planet" }: { variant?: SceneVariant }) {
   const reduced = useSyncExternalStore(subscribeReduced, getReduced, getReducedServer);
   const [capable, setCapable] = useState(false);
   const [ready, setReady] = useState(false);
@@ -72,8 +73,8 @@ export default function Hero3D() {
 
   return (
     <div ref={root} className={`hero-visual${enabled && ready ? " is-live" : ""}`}>
-      <StillHero />
-      {enabled && <Scene onReady={() => setReady(true)} />}
+      <StillHero src={STILLS[variant]} />
+      {enabled && <Scene variant={variant} onReady={() => setReady(true)} />}
     </div>
   );
 }

@@ -32,7 +32,7 @@ export default function Home() {
           <p className="lead">Three projects that fit together. Start with atlana; add the others when you need them.</p>
           <ul className="grid">
             <li className="card">
-              <Image className="icon" src="/brand/atlana.svg" alt="" width={56} height={56} />
+              <Image className="icon" src="/brand/planet.svg" alt="" width={56} height={56} />
               <h3><Link href="/atlana">atlana</Link></h3>
               <p>The planet. One format for skills, rules, subagents, hooks and MCP servers, installed into Claude Code, Cursor, Codex, Antigravity, OpenCode and more, with a plan first.</p>
             </li>
@@ -42,10 +42,7 @@ export default function Home() {
               <p>AI agents that orbit your project. Each has its own goals, skills and tools; they share context in channels and settle decisions in groups.</p>
             </li>
             <li className="card">
-              <svg className="icon" viewBox="0 0 56 56" aria-hidden="true">
-                <g stroke="var(--star)" strokeWidth="1.2" opacity="0.6"><path d="M8 40 L22 18 L34 30 L48 12" fill="none" /></g>
-                <g fill="var(--star)"><circle cx="8" cy="40" r="2.6" /><circle cx="22" cy="18" r="3.2" /><circle cx="34" cy="30" r="2.4" /><circle cx="48" cy="12" r="3" /></g>
-              </svg>
+              <Image className="icon" src="/brand/constellations.svg" alt="" width={56} height={56} />
               <h3><Link href="/constellations">Constellations</Link></h3>
               <p>Shared catalogues of packs and moons. Search by name, install by name, or start a private catalogue for your team.</p>
             </li>

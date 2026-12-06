@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Hero3D from "@/components/Hero3D";
 import Code from "@/components/Code";
 import { links } from "@/lib/site";
 
@@ -25,16 +26,7 @@ export default function ConstellationsPage() {
               <a className="btn" href={links.template}>Team template</a>
             </div>
           </div>
-          <svg className="hero-art" viewBox="0 0 440 440" aria-hidden="true">
-            <g stroke="var(--star)" strokeWidth="1.5" opacity="0.5" fill="none">
-              <path d="M60 330 L150 200 L240 260 L330 110 L390 170" />
-              <path d="M150 200 L180 90" />
-            </g>
-            <g fill="var(--star)">
-              <circle cx="60" cy="330" r="6" /><circle cx="150" cy="200" r="9" /><circle cx="240" cy="260" r="6" />
-              <circle cx="330" cy="110" r="10" /><circle cx="390" cy="170" r="5" /><circle cx="180" cy="90" r="5" />
-            </g>
-          </svg>
+          <Hero3D variant="stars" />
         </div>
       </section>
 

@@ -6,10 +6,13 @@ import type { Group } from "three";
 import Planet from "./Planet";
 import Moons from "./Moons";
 import Starfield from "./Starfield";
+import MoonBody from "./MoonBody";
+import StarCluster from "./StarCluster";
 import { heroScroll } from "./scroll";
+import type { SceneVariant } from "./variant";
 
 /** Moves layers at different speeds with the hero's scroll progress (eased toward the target). */
-function Parallax() {
+function Parallax({ variant }: { variant: SceneVariant }) {
   const planet = useRef<Group>(null);
   const moons = useRef<Group>(null);
   const stars = useRef<Group>(null);
@@ -27,13 +30,17 @@ function Parallax() {
   return (
     <>
       <group ref={stars}><Starfield /></group>
-      <group ref={planet}><Planet /></group>
-      <group ref={moons}><Moons /></group>
+      <group ref={planet}>
+        {variant === "planet" && <Planet />}
+        {variant === "moon" && <MoonBody />}
+        {variant === "stars" && <StarCluster />}
+      </group>
+      {variant !== "stars" && <group ref={moons}><Moons /></group>}
     </>
   );
 }
 
-export default function Scene({ onReady }: { onReady?: () => void }) {
+export default function Scene({ variant = "planet", onReady }: { variant?: SceneVariant; onReady?: () => void }) {
   const wrap = useRef<HTMLDivElement>(null);
   const [onScreen, setOnScreen] = useState(true);
   const [tabVisible, setTabVisible] = useState(true);
@@ -62,9 +69,9 @@ export default function Scene({ onReady }: { onReady?: () => void }) {
         onCreated={() => onReady?.()}
         style={{ pointerEvents: "none" }}
       >
-        <ambientLight intensity={0.5} />
+        <ambientLight intensity={variant === "moon" ? 0.12 : 0.5} />
         <directionalLight position={[-4, 3, 5]} intensity={2.2} color="#e9e0ff" />
-        <Parallax />
+        <Parallax variant={variant} />
       </Canvas>
     </div>
   );
