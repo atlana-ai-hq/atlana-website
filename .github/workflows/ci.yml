@@ -22,5 +22,7 @@ jobs:
         run: pnpm typecheck
       - name: build
         run: pnpm build
+      - name: 3D bundle budget
+        run: pnpm check-bundle
       - name: internal links
         run: pnpm check-links
