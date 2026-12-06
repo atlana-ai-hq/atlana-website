@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Code from "@/components/Code";
+import Hero3D from "@/components/Hero3D";
 import { ATLANA_VERSION, links } from "@/lib/site";
 
 export default function Home() {
@@ -20,8 +21,7 @@ export default function Home() {
               <a className="btn" href={links.org}>View on GitHub</a>
             </div>
           </div>
-          {/* The 3D scene replaces this still image (US-3). */}
-          <Image className="hero-art" src="/brand/atlana.svg" alt="" width={440} height={440} priority />
+          <Hero3D />
         </div>
       </section>
 

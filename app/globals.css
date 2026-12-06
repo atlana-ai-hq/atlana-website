@@ -55,6 +55,19 @@ section { padding: 72px 0; }
 .hero .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
 .hero-art { width: 100%; max-width: 440px; justify-self: center; filter: drop-shadow(0 30px 80px rgba(138, 77, 255, 0.35)); }
 @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } .hero-art { max-width: 300px; } }
+/* US-3: 3D scene fades in over the still hero; same box, so no layout shift. */
+.hero-visual { position: relative; width: 100%; max-width: 440px; justify-self: center; aspect-ratio: 1; }
+.hero-visual .hero-art { display: block; height: auto; transition: opacity 0.8s ease; }
+.hero-scene { position: absolute; inset: -20%; opacity: 0; transition: opacity 0.8s ease; pointer-events: none; }
+.hero-visual.is-live .hero-scene { opacity: 1; }
+.hero-visual.is-live .hero-art { opacity: 0; }
+@media (max-width: 860px) { .hero-visual { max-width: 300px; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .grid .icon { animation: icon-drift linear both; animation-timeline: view(); }
+    @keyframes icon-drift { from { transform: translateY(10px); } to { transform: translateY(-10px); } }
+  }
+}
 .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
 .btn { display: inline-block; padding: 12px 20px; border-radius: 999px; text-decoration: none; font-weight: 600; border: 1px solid var(--line); color: var(--text); background: var(--glass); }
 .btn.primary { background: linear-gradient(135deg, var(--accent-2), #5b2bd6); border-color: transparent; color: #fff; }
