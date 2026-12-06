@@ -70,6 +70,11 @@ section { padding: 48px 0; }
 .hero-scene { position: absolute; inset: -20%; opacity: 0; transition: opacity 0.8s ease; pointer-events: none; }
 .hero-visual.is-live .hero-scene { opacity: 1; }
 .hero-visual.is-live .hero-art { opacity: 0; }
+/* With motion allowed the scene is expected: no still image first, so nothing swaps on load.
+   Hero3D adds .is-still when 3D cannot run or is late; a <noscript> rule covers no JavaScript. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-visual:not(.is-still) .hero-art { opacity: 0; }
+}
 @media (min-width: 861px) { .hero-visual { max-width: 440px; } }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
