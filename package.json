@@ -12,7 +12,6 @@
     "check-bundle": "node scripts/check-bundle.mjs"
   },
   "dependencies": {
-    "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "next": "16.5.0",
     "react": "19.3.1",
