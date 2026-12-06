@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Hero3D from "@/components/Hero3D";
 import Link from "next/link";
 import Code from "@/components/Code";
 import { ATLANA_VERSION, links } from "@/lib/site";
@@ -7,6 +7,7 @@ import { ATLANA_VERSION, links } from "@/lib/site";
 export const metadata: Metadata = {
   title: "atlana",
   description: "One format for skills, rules, subagents, hooks and MCP servers, installed into every agent with a plan first.",
+  openGraph: { images: ["/brand/atlana-social.png"] },
 };
 
 const agents: [string, ...string[]][] = [
@@ -36,7 +37,7 @@ export default function AtlanaPage() {
               <a className="btn" href={links.atlana}>View on GitHub</a>
             </div>
           </div>
-          <Image className="hero-art" src="/brand/atlana.svg" alt="" width={440} height={440} priority />
+          <Hero3D variant="planet" />
         </div>
       </section>
 

@@ -17,6 +17,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
       <body>
+        <noscript><style>{".hero-visual .hero-art{opacity:1!important}"}</style></noscript>
         <Nav />
         <main id="main">{children}</main>
         <Footer />

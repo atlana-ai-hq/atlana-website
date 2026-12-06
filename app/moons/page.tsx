@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import Hero3D from "@/components/Hero3D";
 import Code from "@/components/Code";
 import { links } from "@/lib/site";
 
@@ -38,7 +38,7 @@ export default function MoonsPage() {
               <a className="btn" href={links.moons}>View on GitHub</a>
             </div>
           </div>
-          <Image className="hero-art" src="/brand/moons.svg" alt="" width={440} height={440} priority />
+          <Hero3D variant="moon" />
         </div>
       </section>
 

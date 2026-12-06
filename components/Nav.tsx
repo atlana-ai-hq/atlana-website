@@ -19,7 +19,7 @@ export default function Nav() {
       <a className="skip" href="#main">Skip to content</a>
       <nav className="wrap" aria-label="Main">
         <Link href="/" className="brand">
-          <Image src="/brand/atlana.svg" alt="" width={48} height={32} priority />
+          <Image src="/brand/org.svg" alt="" width={48} height={32} priority />
           Atlana
         </Link>
         <ul>
