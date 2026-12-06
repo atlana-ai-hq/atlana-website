@@ -9,6 +9,7 @@ const items = [
   { href: "/atlana", label: "atlana" },
   { href: "/moons", label: "moons" },
   { href: "/constellations", label: "Constellations" },
+  { href: "/changelog", label: "Changelog" },
 ];
 
 export default function Nav() {
