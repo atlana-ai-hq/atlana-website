@@ -15,7 +15,7 @@ const providers: [string, string, string, string][] = [
   ["Grok", "✓ grok", "✓ xAI", "chat only"],
   ["opencode", "✓ opencode", "–", "chat only"],
   ["Gemini", "✓ gemini", "✓ Gemini", "chat only"],
-  ["OpenAI", "Codex CLI coming", "✓ OpenAI", "chat only"],
+  ["OpenAI", "✓ codex", "✓ OpenAI", "chat only"],
   ["OpenRouter", "–", "✓ many vendors' models, one key", "chat only"],
   ["Local models", "–", "✓ any OpenAI-compatible server", "chat only"],
 ];
@@ -31,7 +31,7 @@ export default function MoonsPage() {
             <p className="lead">
               Moons are AI agents with their own goals, skills, tools and context window. They share what they know
               in channels, settle a topic in a group, and leave you a decision summary. Use the CLI logins you
-              already have (Claude, Grok, opencode, Gemini) or an API key.
+              already have (Claude, Grok, opencode, Gemini, Codex) or an API key.
             </p>
             <div className="actions">
               <a className="btn primary" href="#start">Get started</a>
@@ -103,7 +103,7 @@ budget:
               </tbody>
             </table>
           </div>
-          <p className="muted">MCP tools work with the Claude CLI; every other provider is chat-only for now. One group can mix providers. Local models run on Ollama, LM Studio, llama.cpp or vLLM; a server that isn&apos;t on your machine is used only after you approve it.</p>
+          <p className="muted">MCP tools work with the Claude CLI; every other provider is chat-only for now. Replies through the Codex CLI appear all at once, not word by word. One group can mix providers. Local models run on Ollama, LM Studio, llama.cpp or vLLM; a server that isn&apos;t on your machine is used only after you approve it.</p>
           <p><strong>Backup models:</strong> list them under <code>fallback:</code> in <code>moon.yaml</code> (or <code>moons new … --fallback claude</code>). When a model is out of credit, rate-limited or not answering, the moon tries the next one and says why. <code>moons usage --by model</code> shows what each one cost.</p>
         </div>
       </section>
