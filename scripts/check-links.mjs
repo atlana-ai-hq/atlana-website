@@ -1,10 +1,11 @@
-// Checks internal links in the built pages: every href="/path#id" must point
-// at a built page, and the #id must exist on it. Run after `next build`.
+// Checks internal links in the built pages. Targets must exist in the build,
+// and page anchors must exist in their target HTML. Run after `next build`.
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const root = ".next/server/app";
 const pages = new Map(); // "/path" -> html
+const files = new Set(); // Prerendered route responses, including metadata assets.
 
 function walk(dir) {
   for (const name of readdirSync(dir)) {
@@ -14,13 +15,14 @@ function walk(dir) {
       let route = "/" + relative(root, p).replace(/\.html$/, "").replace(/(^|\/)index$/, "");
       if (route.startsWith("/_")) continue;
       pages.set(route.replace(/\/$/, "") || "/", readFileSync(p, "utf8"));
+    } else if (name.endsWith(".body")) {
+      files.add("/" + relative(root, p).slice(0, -".body".length));
     }
   }
 }
 walk(root);
 
 const ids = (html) => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
-const files = new Set(["/robots.txt", "/sitemap.xml", "/icon.svg", "/apple-icon.png"]);
 let bad = 0;
 for (const [route, html] of pages) {
   for (const [, href] of html.matchAll(/href="([^"]+)"/g)) {
