@@ -6,7 +6,7 @@ import { links } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Constellations",
-  description: "Shared catalogues of atlana packs and moons: search and install by name, or start a private catalogue for your team.",
+  description: "Shared catalogues of Station packs and moons: search and install by name, or start a private catalogue for your team.",
 };
 
 export default function ConstellationsPage() {
@@ -33,8 +33,8 @@ export default function ConstellationsPage() {
       <section aria-labelledby="find">
         <div className="wrap">
           <h2 id="find">Find and install</h2>
-          <Code>{`atlana constellations search hello  # names, descriptions and tags
-atlana install <pack-name> --dry-run  # packs: the plan shows the source first
+          <Code>{`station constellations search hello  # names, descriptions and tags
+station install <pack-name> --dry-run  # packs: the plan shows the source first
 moons add <moon-name>                 # moons: shows the source and commit, then asks`}</Code>
           <p className="muted">Entries are untrusted, so the plan names the repo and ref before anything is written, and a moon&apos;s scripts and MCP servers ask before they first run.</p>
         </div>
@@ -48,7 +48,7 @@ moons add <moon-name>                 # moons: shows the source and commit, then
           <ol className="steps">
             <li>
               <h3>Create it from the template</h3>
-              <p>Open the <a href={links.template}>constellations-template</a> and choose <em>Use this template</em>. Every pull request runs <code>atlana constellations check</code>.</p>
+              <p>Open the <a href={links.template}>constellations-template</a> and choose <em>Use this template</em>. Every pull request runs <code>station constellations check</code>.</p>
             </li>
             <li>
               <h3>Protect main</h3>
@@ -75,7 +75,7 @@ JSON`}</Code>
             </li>
             <li>
               <h3>Install by name</h3>
-              <Code>{`ATLANA_CONSTELLATIONS=github:your-org/your-catalogue atlana install <pack-name>`}</Code>
+              <Code>{`ATLANA_CONSTELLATIONS=github:your-org/your-catalogue station install <pack-name>`}</Code>
               <p className="muted">A private catalogue is read with your own git credentials. List several catalogues, comma-separated, to search your team&apos;s first.</p>
             </li>
           </ol>

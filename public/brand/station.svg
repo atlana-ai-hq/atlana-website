@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440">
+  <defs>
+    <linearGradient id="panel" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#8a4dff"/>
+      <stop offset="1" stop-color="#3c228e"/>
+    </linearGradient>
+    <linearGradient id="module">
+      <stop stop-color="#9e8cc5"/>
+      <stop offset=".45" stop-color="#eeeaff"/>
+      <stop offset="1" stop-color="#a698ce"/>
+    </linearGradient>
+    <g id="array">
+      <path d="M0-120v240" stroke="#c8b7ed" stroke-width="5"/>
+      <path d="M-23-114h46v92h-46zm0 136h46v92h-46z" fill="url(#panel)" stroke="#b49bff" stroke-width="2"/>
+      <path d="M0-114v92m0 44v92m-23-207h46m-46 23h46m-46 23h46m-46 92h46m-46 23h46m-46 23h46" stroke="#b49bff" stroke-opacity=".65"/>
+    </g>
+  </defs>
+  <g transform="translate(220 220) rotate(-16)">
+    <rect x="-153" y="-7" width="306" height="14" rx="3" fill="#a897c8"/>
+    <use href="#array" x="-132"/>
+    <use href="#array" x="-76"/>
+    <use href="#array" x="76"/>
+    <use href="#array" x="132"/>
+    <rect x="-24" y="-56" width="48" height="117" rx="13" fill="url(#module)"/>
+    <path d="M-24-40h48m-48 82h48" stroke="#8d77bd" stroke-width="4"/>
+    <rect x="-38" y="-14" width="76" height="29" rx="12" fill="url(#module)"/>
+    <circle cy="6" r="12" fill="#281752" stroke="#c8b7ed" stroke-width="3"/>
+  </g>
+</svg>

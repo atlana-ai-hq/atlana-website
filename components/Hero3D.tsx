@@ -28,7 +28,7 @@ function canRun3D(): boolean {
   }
 }
 
-export default function Hero3D({ variant = "planet" }: { variant?: SceneVariant }) {
+export default function Hero3D({ variant = "station" }: { variant?: SceneVariant }) {
   const reduced = useSyncExternalStore(subscribeReduced, getReduced, getReducedServer);
   const [capable, setCapable] = useState<boolean | null>(null);
   const probed = capable !== null;

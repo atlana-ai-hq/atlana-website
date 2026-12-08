@@ -4,7 +4,7 @@
 export type Project = "station" | "moons" | "constellations";
 
 export const projects: Record<Project, { repo: string; name: string; source: "releases" | "releases-or-pulls" | "pulls" }> = {
-  station: { repo: "atlana-ai-hq/atlana-station", name: "Atlana Station", source: "releases" },
+  station: { repo: "atlana-ai-hq/atlana-station", name: "Station", source: "releases" },
   moons: { repo: "atlana-ai-hq/atlana-moons", name: "moons", source: "releases-or-pulls" },
   constellations: { repo: "atlana-ai-hq/constellations", name: "Constellations", source: "pulls" },
 };
