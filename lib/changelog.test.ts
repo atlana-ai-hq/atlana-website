@@ -17,13 +17,13 @@ function fakeFetch(routes: Record<string, { status?: number; body: unknown }>, c
 
 describe("normalizing", () => {
   it("turns recorded releases into entries without hashes or handles", () => {
-    const e = fromReleases("atlana", releases);
-    expect(e[0]).toMatchObject({ kind: "release", label: "v0.1.15", project: "atlana" });
+    const e = fromReleases("station", releases);
+    expect(e[0]).toMatchObject({ kind: "release", label: "v0.1.15", project: "station" });
     expect(e[0].body).toBe("* US-4: authoring pack and registry add --path (#8)");
   });
 
   it("skips drafts", () => {
-    expect(fromReleases("atlana", [{ ...releases[0], draft: true }])).toEqual([]);
+    expect(fromReleases("station", [{ ...releases[0], draft: true }])).toEqual([]);
   });
 
   it("keeps merged pull requests only, newest first", () => {
@@ -43,7 +43,7 @@ describe("normalizing", () => {
   });
 
   it("sorts across projects", () => {
-    const e = newestFirst([...fromReleases("atlana", releases), ...fromPulls("moons", pulls)]);
+    const e = newestFirst([...fromReleases("station", releases), ...fromPulls("moons", pulls)]);
     expect(e[0].date >= e[e.length - 1].date).toBe(true);
   });
 });
@@ -51,14 +51,14 @@ describe("normalizing", () => {
 describe("loadProject", () => {
   it("uses releases for atlana and sends the token when given", async () => {
     const calls: Call[] = [];
-    const e = await loadProject("atlana", fakeFetch({ "/releases": { body: releases } }, calls), "tok");
+    const e = await loadProject("station", fakeFetch({ "/releases": { body: releases } }, calls), "tok");
     expect(e).toHaveLength(2);
     expect(calls[0].auth).toBe("Bearer tok");
   });
 
   it("works without a token", async () => {
     const calls: Call[] = [];
-    await loadProject("atlana", fakeFetch({ "/releases": { body: [] } }, calls));
+    await loadProject("station", fakeFetch({ "/releases": { body: [] } }, calls));
     expect(calls[0].auth).toBeUndefined();
   });
 
@@ -74,6 +74,6 @@ describe("loadProject", () => {
   });
 
   it("throws GitHubError on a rate limit", async () => {
-    await expect(loadProject("atlana", fakeFetch({ "/releases": { status: 403, body: { message: "rate limited" } } }))).rejects.toBeInstanceOf(GitHubError);
+    await expect(loadProject("station", fakeFetch({ "/releases": { status: 403, body: { message: "rate limited" } } }))).rejects.toBeInstanceOf(GitHubError);
   });
 });

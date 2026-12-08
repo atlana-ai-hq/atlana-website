@@ -4,5 +4,5 @@ import ProjectChangelog from "@/components/ProjectChangelog";
 export const metadata: Metadata = { title: "atlana changelog" };
 
 export default function Page() {
-  return <ProjectChangelog project="atlana" />;
+  return <ProjectChangelog project="station" />;
 }

@@ -1,10 +1,10 @@
 // Changelog data from GitHub (US-2). Pure parts are exported for tests; the
 // fetching part takes fetch as an argument so tests never hit the network.
 
-export type Project = "atlana" | "moons" | "constellations";
+export type Project = "station" | "moons" | "constellations";
 
 export const projects: Record<Project, { repo: string; name: string; source: "releases" | "releases-or-pulls" | "pulls" }> = {
-  atlana: { repo: "atlana-ai-hq/atlana", name: "atlana", source: "releases" },
+  station: { repo: "atlana-ai-hq/atlana-station", name: "Atlana Station", source: "releases" },
   moons: { repo: "atlana-ai-hq/atlana-moons", name: "moons", source: "releases-or-pulls" },
   constellations: { repo: "atlana-ai-hq/constellations", name: "Constellations", source: "pulls" },
 };
