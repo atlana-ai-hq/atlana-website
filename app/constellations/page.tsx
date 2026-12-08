@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function ConstellationsPage() {
   return (
     <>
-      <section className="hero">
+      <section className="hero product-hero">
         <div className="wrap">
           <div>
             <p className="eyebrow">Constellations · catalogues</p>
@@ -26,8 +26,8 @@ export default function ConstellationsPage() {
               <a className="btn" href={links.template}>Team template</a>
             </div>
           </div>
-          <Hero3D variant="stars" />
         </div>
+        <Hero3D variant="stars" />
       </section>
 
       <section aria-labelledby="find">

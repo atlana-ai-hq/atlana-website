@@ -121,23 +121,58 @@ main > section + section { border-top: 1px solid var(--line); }
 
 /* Product heroes */
 .hero .wrap { display: grid; gap: 24px; align-items: center; }
-.hero-visual {
+.product-hero {
   position: relative;
-  width: min(100%, 390px);
-  justify-self: center;
-  aspect-ratio: 1;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  min-height: calc(100svh - 96px);
+}
+.product-hero .wrap { position: relative; z-index: 2; pointer-events: none; }
+.product-hero .wrap > div { max-width: min(52%, 720px); pointer-events: auto; }
+.product-hero::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(90deg, var(--bg), #080808c9 30%, transparent 68%);
+  pointer-events: none;
+}
+.hero-visual {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   filter: grayscale(1);
 }
-.hero-art { display: block; width: 100%; height: auto; transition: opacity 0.8s ease; }
-.hero-scene { position: absolute; inset: -14%; opacity: 0; transition: opacity 0.8s ease; pointer-events: none; }
-.hero-visual.is-live .hero-scene { opacity: 1; }
-.hero-visual.is-live .hero-art { opacity: 0; }
-
-@media (min-width: 801px) {
-  .hero:has(.hero-visual) .wrap { grid-template-columns: 1.25fr 0.75fr; gap: 32px; }
+.hero-art {
+  position: absolute;
+  display: block;
+  width: min(38vw, 440px);
+  height: auto;
+  left: 75%;
+  top: 50%;
+  translate: -50% -50%;
+  visibility: hidden;
 }
+.hero-visual.is-still .hero-art { visibility: visible; }
+.hero-scene { position: absolute; inset: 0; opacity: 0; transition: opacity 450ms ease; }
+.hero-visual.is-live .hero-scene { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-art { visibility: visible; }
+  .hero-scene { visibility: hidden; }
+}
+
 @media (max-width: 800px) {
-  .hero-visual { width: min(68vw, 310px); }
+  .product-hero {
+    align-items: start;
+    min-height: calc(100svh - 114px);
+    padding-bottom: 300px;
+  }
+  .product-hero .wrap > div { max-width: 630px; }
+  .product-hero::after { background: linear-gradient(var(--bg), #080808b3 45%, transparent 75%); }
+  .hero-art { width: min(68vw, 240px); left: 50%; top: auto; bottom: 150px; translate: -50% 50%; }
 }
 
 /* Home */

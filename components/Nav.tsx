@@ -7,7 +7,7 @@ import { links } from "@/lib/site";
 
 const items = [
   { href: "/station", label: "Station" },
-  { href: "/moons", label: "moons" },
+  { href: "/moons", label: "Moons" },
   { href: "/constellations", label: "Constellations" },
   { href: "/changelog", label: "Changelog" },
 ];

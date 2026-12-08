@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import type { Group } from "three";
 import Station from "./Station";
 import Moons from "./Moons";
@@ -12,11 +12,21 @@ import { heroScroll } from "./scroll";
 import type { SceneVariant } from "./variant";
 
 /** Moves layers at different speeds with the hero's scroll progress (eased toward the target). */
-function Parallax({ variant }: { variant: SceneVariant }) {
+function Parallax({ variant, onReady }: { variant: SceneVariant; onReady?: () => void }) {
+  const { size, viewport } = useThree();
+  const mobile = size.width <= 800;
+  const worldPerPixel = viewport.height / Math.max(1, size.height);
+  const focusScale = Math.min(1, (mobile ? Math.min(300, size.width * 0.8) : Math.min(650, size.width * 0.57)) / Math.max(1, size.height));
+  const notified = useRef(false);
   const body = useRef<Group>(null);
   const moons = useRef<Group>(null);
   const stars = useRef<Group>(null);
   useFrame(({ camera }, dt) => {
+    if (!notified.current && size.width > 0 && size.height > 0) {
+      notified.current = true;
+      // Fiber draws immediately after frame callbacks complete.
+      queueMicrotask(() => onReady?.());
+    }
     const p = heroScroll.progress;
     const k = Math.min(1, dt * 6);
     if (body.current) {
@@ -30,12 +40,17 @@ function Parallax({ variant }: { variant: SceneVariant }) {
   return (
     <>
       <group ref={stars}><Starfield /></group>
-      <group ref={body}>
-        {variant === "station" && <Station />}
-        {variant === "moon" && <MoonBody />}
-        {variant === "stars" && <StarCluster />}
+      <group
+        position={mobile ? [0, (150 - size.height / 2) * worldPerPixel, 0] : [viewport.width * 0.25, 0, 0]}
+        scale={focusScale}
+      >
+        <group ref={body}>
+          {variant === "station" && <Station />}
+          {variant === "moon" && <MoonBody />}
+          {variant === "stars" && <StarCluster />}
+        </group>
+        {variant !== "stars" && <group ref={moons}><Moons /></group>}
       </group>
-      {variant !== "stars" && <group ref={moons}><Moons /></group>}
     </>
   );
 }
@@ -62,16 +77,15 @@ export default function Scene({ variant = "station", onReady }: { variant?: Scen
   return (
     <div ref={wrap} className="hero-scene" aria-hidden="true">
       <Canvas
-        dpr={[1, 2]}
+        dpr={[1, 1.5]}
         frameloop={onScreen && tabVisible ? "always" : "never"}
         camera={{ position: [0, 0, 7], fov: 45 }}
         gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
-        onCreated={() => onReady?.()}
         style={{ pointerEvents: "none" }}
       >
         <ambientLight intensity={variant === "moon" ? 0.12 : 0.5} />
         <directionalLight position={[-4, 3, 5]} intensity={2.2} color="#e9e0ff" />
-        <Parallax variant={variant} />
+        <Parallax variant={variant} onReady={onReady} />
       </Canvas>
     </div>
   );

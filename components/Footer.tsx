@@ -15,7 +15,7 @@ export default function Footer() {
         </div>
         <ul aria-label="Footer">
           <li><Link href="/station">Station</Link></li>
-          <li><Link href="/moons">moons</Link></li>
+          <li><Link href="/moons">Moons</Link></li>
           <li><Link href="/constellations">Constellations</Link></li>
           <li><Link href="/changelog">Changelog</Link></li>
           <li><a href={links.atlanaSpec}>Spec</a></li>
