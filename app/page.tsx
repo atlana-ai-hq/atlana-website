@@ -11,7 +11,7 @@ export default function Home() {
         <div className="wrap">
           <div>
             <p className="eyebrow">Open source · Go · MIT</p>
-            <h1>One planet for all your AI agents.</h1>
+            <h1>One station for all your AI agents.</h1>
             <p className="lead">
               Write your skills, subagents, hooks and MCP servers once and install them into every agent.
               Run focused agents that work together. Share both with your team.
@@ -21,20 +21,20 @@ export default function Home() {
               <a className="btn" href={links.org}>View on GitHub</a>
             </div>
           </div>
-          <Hero3D />
+          <Hero3D variant="station" />
         </div>
       </section>
 
       <section aria-labelledby="eco">
         <div className="wrap">
           <p className="eyebrow">The ecosystem</p>
-          <h2 id="eco">One planet, its moons, and the constellations around them</h2>
-          <p className="lead">Three projects that fit together. Start with Atlana Station; add the others when you need them.</p>
+          <h2 id="eco">Station, moons, and Constellations</h2>
+          <p className="lead">Three projects that fit together. Start with Station; add the others when you need them.</p>
           <ul className="grid">
             <li className="card">
-              <Image className="icon" src="/brand/planet.svg" alt="" width={56} height={56} />
-              <h3><Link href="/station">Atlana Station</Link></h3>
-              <p>The planet. One format for skills, rules, subagents, hooks and MCP servers, installed into Claude Code, Cursor, Codex, Antigravity, OpenCode and more, with a plan first.</p>
+              <Image className="icon" src="/brand/station.svg" alt="" width={56} height={56} />
+              <h3><Link href="/station">Station</Link></h3>
+              <p>One format for skills, rules, subagents, hooks and MCP servers, installed into Claude Code, Cursor, Codex, Antigravity, OpenCode and more, with a plan first.</p>
             </li>
             <li className="card">
               <Image className="icon" src="/brand/moons.svg" alt="" width={56} height={56} />

@@ -71,7 +71,7 @@ goals:
   tasks: [Review UI changes]
 tools:
   mcp:
-    - {server: atlana, command: atlana, args: [mcp], allow: [validate, status]}
+    - {server: station, command: station, args: [mcp], allow: [validate, status]}
 channels: ["#frontend"]
 budget:
   max_tokens_per_session: 300000`}</Code>
@@ -135,7 +135,7 @@ moons validate                # every problem as file:field: message`}</Code>
               <h3>Open the TUI and start a group</h3>
               <Code>{`moons
 /group "Tabs or one long scroll on mobile?" @moon-ui @moon-dev #frontend`}</Code>
-              <p className="muted">When the group closes, read the decision summary in the group tab and in <code>#frontend</code>. With atlana installed, <code>atlana moons</code> works too.</p>
+              <p className="muted">When the group closes, read the decision summary in the group tab and in <code>#frontend</code>. With Station installed, <code>station moons</code> works too.</p>
             </li>
           </ol>
         </div>

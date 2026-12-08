@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import type { Group } from "three";
-import Planet from "./Planet";
+import Station from "./Station";
 import Moons from "./Moons";
 import Starfield from "./Starfield";
 import MoonBody from "./MoonBody";
@@ -13,15 +13,15 @@ import type { SceneVariant } from "./variant";
 
 /** Moves layers at different speeds with the hero's scroll progress (eased toward the target). */
 function Parallax({ variant }: { variant: SceneVariant }) {
-  const planet = useRef<Group>(null);
+  const body = useRef<Group>(null);
   const moons = useRef<Group>(null);
   const stars = useRef<Group>(null);
   useFrame(({ camera }, dt) => {
     const p = heroScroll.progress;
     const k = Math.min(1, dt * 6);
-    if (planet.current) {
-      planet.current.position.y += (p * 1.2 - planet.current.position.y) * k;
-      planet.current.rotation.x += (p * 0.5 - planet.current.rotation.x) * k;
+    if (body.current) {
+      body.current.position.y += (p * 1.2 - body.current.position.y) * k;
+      body.current.rotation.x += (p * 0.5 - body.current.rotation.x) * k;
     }
     if (moons.current) moons.current.position.y += (p * 2.4 - moons.current.position.y) * k;
     if (stars.current) stars.current.position.y += (p * 0.4 - stars.current.position.y) * k;
@@ -30,8 +30,8 @@ function Parallax({ variant }: { variant: SceneVariant }) {
   return (
     <>
       <group ref={stars}><Starfield /></group>
-      <group ref={planet}>
-        {variant === "planet" && <Planet />}
+      <group ref={body}>
+        {variant === "station" && <Station />}
         {variant === "moon" && <MoonBody />}
         {variant === "stars" && <StarCluster />}
       </group>
@@ -40,7 +40,7 @@ function Parallax({ variant }: { variant: SceneVariant }) {
   );
 }
 
-export default function Scene({ variant = "planet", onReady }: { variant?: SceneVariant; onReady?: () => void }) {
+export default function Scene({ variant = "station", onReady }: { variant?: SceneVariant; onReady?: () => void }) {
   const wrap = useRef<HTMLDivElement>(null);
   const [onScreen, setOnScreen] = useState(true);
   const [tabVisible, setTabVisible] = useState(true);

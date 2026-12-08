@@ -5,7 +5,7 @@ import Code from "@/components/Code";
 import { ATLANA_VERSION, links } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Atlana Station",
+  title: "Station",
   description: "One format for skills, rules, subagents, hooks and MCP servers, installed into every agent with a plan first.",
   openGraph: { images: ["/brand/atlana-social.png"] },
 };
@@ -20,13 +20,13 @@ const agents: [string, ...string[]][] = [
   ["Grok Bot", "export", "–", "–", "–", "–", "–"],
 ];
 
-export default function AtlanaPage() {
+export default function StationPage() {
   return (
     <>
       <section className="hero">
         <div className="wrap">
           <div>
-            <p className="eyebrow">Atlana Station · Go CLI · {ATLANA_VERSION}</p>
+            <p className="eyebrow">Station · Go CLI · {ATLANA_VERSION}</p>
             <h1>One format, every agent.</h1>
             <p className="lead">
               Write your skills, subagents, hooks and MCP servers once. Station installs them into Cursor, Claude Code,
@@ -37,7 +37,7 @@ export default function AtlanaPage() {
               <a className="btn" href={links.atlana}>View on GitHub</a>
             </div>
           </div>
-          <Hero3D variant="planet" />
+          <Hero3D variant="station" />
         </div>
       </section>
 
@@ -47,7 +47,7 @@ export default function AtlanaPage() {
           <ol className="steps">
             <li>
               <h3>Write a pack</h3>
-              <p>A folder with a small <code>atlana.yaml</code>. Skills use the <a href={links.agentSkills}>Agent Skills</a> standard, rules are plain Markdown, and MCP uses <code>mcp.json</code>. atlana only adds a portable format for subagents, hooks and commands.</p>
+              <p>A folder with a small <code>atlana.yaml</code>. Skills use the <a href={links.agentSkills}>Agent Skills</a> standard, rules are plain Markdown, and MCP uses <code>mcp.json</code>. Station adds a portable format for subagents, hooks and commands.</p>
             </li>
             <li>
               <h3>See the plan</h3>
@@ -156,7 +156,7 @@ station uninstall my-pack     # removes exactly what Station wrote`}</Code>
         <div className="wrap">
           <p className="eyebrow">Authoring pack</p>
           <h2 id="authoring">Create from your agent</h2>
-          <p className="lead">The authoring pack teaches any agent atlana supports to create moons, skills and packs the Atlana way, validated, and to save a copy on a branch in your own packs repo when you say yes.</p>
+          <p className="lead">The authoring pack teaches any agent Station supports to create moons, skills and packs the Atlana way, validated, and to save a copy on a branch in your own packs repo when you say yes.</p>
           <Code>{`station install github:atlana-ai-hq/atlana-station//packs/authoring@${ATLANA_VERSION}
 station registry add my-packs github:you/packs --path ~/code/packs`}</Code>
           <p>Then ask your agent to &ldquo;create a moon&rdquo;, &ldquo;create a skill&rdquo; or &ldquo;create a pack&rdquo;. It never pushes: that stays your step.</p>
