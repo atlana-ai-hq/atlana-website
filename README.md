@@ -7,7 +7,7 @@
 
 # atlana-website
 
-The website for the Atlana ecosystem: [atlana](https://github.com/atlana-ai-hq/atlana), [moons](https://github.com/atlana-ai-hq/atlana-moons) and [Constellations](https://github.com/atlana-ai-hq/constellations).
+The website for the Atlana ecosystem: [Atlana Station](https://github.com/atlana-ai-hq/atlana-station), [moons](https://github.com/atlana-ai-hq/atlana-moons) and [Constellations](https://github.com/atlana-ai-hq/constellations).
 
 Built with Next.js and deployed on Vercel.
 

@@ -1,6 +1,6 @@
 // Links and versions used across the pages. Keep versions in step with the
 // latest releases: every command on the site must exist in them.
-export const ATLANA_VERSION = "v0.1.15";
+export const ATLANA_VERSION = "v0.1.19";
 
 export const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`

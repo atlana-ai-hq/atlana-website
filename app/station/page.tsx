@@ -154,9 +154,9 @@ station uninstall my-pack     # removes exactly what Station wrote`}</Code>
 
       <section aria-labelledby="authoring">
         <div className="wrap">
-          <p className="eyebrow">New in v0.1.15</p>
+          <p className="eyebrow">Authoring pack</p>
           <h2 id="authoring">Create from your agent</h2>
-          <p className="lead">The authoring pack teaches any agent atlana supports to create moons, skills and packs the atlana way, validated, and to save a copy on a branch in your own packs repo when you say yes.</p>
+          <p className="lead">The authoring pack teaches any agent atlana supports to create moons, skills and packs the Atlana way, validated, and to save a copy on a branch in your own packs repo when you say yes.</p>
           <Code>{`station install github:atlana-ai-hq/atlana-station//packs/authoring@${ATLANA_VERSION}
 station registry add my-packs github:you/packs --path ~/code/packs`}</Code>
           <p>Then ask your agent to &ldquo;create a moon&rdquo;, &ldquo;create a skill&rdquo; or &ldquo;create a pack&rdquo;. It never pushes: that stays your step.</p>
@@ -165,17 +165,17 @@ station registry add my-packs github:you/packs --path ~/code/packs`}</Code>
 
       <section aria-labelledby="moons-h">
         <div className="wrap">
-          <h2 id="moons-h">Moons from atlana</h2>
+          <h2 id="moons-h">Moons from Station</h2>
           <Code>{`station new moon reviewer --provider claude --purpose "Reviews pull requests." \\
   --task "Check tests, error handling and naming"
 station moons  # runs the installed moons with the same arguments`}</Code>
-          <p className="muted">atlana creates, checks and shares moons; <Link href="/moons">moons</Link> runs them. They are separate programs, so your keys and the runtime stay out of atlana.</p>
+          <p className="muted">Station creates, checks and shares moons; <Link href="/moons">moons</Link> runs them. They are separate programs, so your keys and the runtime stay out of Station.</p>
         </div>
       </section>
 
       <section aria-labelledby="mcp">
         <div className="wrap">
-          <h2 id="mcp">Use atlana from your agent</h2>
+          <h2 id="mcp">Use Station from your agent</h2>
           <p><code>station mcp</code> is an MCP server over stdio. Its tools only read and plan: <code>doctor</code>, <code>validate</code>, <code>status</code>, <code>plan_install</code>, <code>plan_uninstall</code>, <code>registry_list</code> and <code>scan</code>. Applying a plan is always your step in the terminal.</p>
           <Code>{`station install github:atlana-ai-hq/atlana-station//packs/atlana-mcp@${ATLANA_VERSION} --only mcp`}</Code>
         </div>
