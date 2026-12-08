@@ -19,10 +19,11 @@ const getReduced = () => window.matchMedia(REDUCED).matches;
 const getReducedServer = () => true; // server render: assume still
 
 function canRun3D(): boolean {
-  if ((navigator.hardwareConcurrency ?? 0) <= 2) return false;
+  if (navigator.hardwareConcurrency <= 2) return false;
   try {
-    const c = document.createElement("canvas");
-    return !!(c.getContext("webgl2") ?? c.getContext("webgl"));
+    const gl = document.createElement("canvas").getContext("webgl2");
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    return gl !== null;
   } catch {
     return false;
   }
@@ -31,30 +32,25 @@ function canRun3D(): boolean {
 export default function Hero3D({ variant = "station" }: { variant?: SceneVariant }) {
   const reduced = useSyncExternalStore(subscribeReduced, getReduced, getReducedServer);
   const [capable, setCapable] = useState<boolean | null>(null);
-  const probed = capable !== null;
-  const [ready, setReady] = useState(false);
+  const [scene, setScene] = useState<"loading" | "live" | "still">("loading");
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // The head script already probed before first paint; reuse its answer so the scene starts at once.
-    const run = () => setCapable(canRun3D());
-    const t = setTimeout(run, 0);
+    if (reduced || capable !== null) return;
+    const t = setTimeout(() => setCapable(canRun3D()), 0);
     return () => clearTimeout(t);
-  }, []);
-
-  // If the scene has not drawn within 5 s (lost context, slow GPU), show the still image.
-  const [late, setLate] = useState(false);
-  useEffect(() => {
-    if (ready) return;
-    const t = setTimeout(() => setLate(true), 5000);
-    return () => clearTimeout(t);
-  }, [ready]);
+  }, [capable, reduced]);
 
   const enabled = capable === true && !reduced;
-
+  useEffect(() => {
+    if (!enabled || scene !== "loading") return;
+    // Stick with the fallback once it appears, even if the canvas loads later.
+    const t = setTimeout(() => setScene((current) => current === "loading" ? "still" : current), 5000);
+    return () => clearTimeout(t);
+  }, [enabled, scene]);
 
   useEffect(() => {
-    if (!enabled) {
+    if (!enabled || scene === "still") {
       heroScroll.progress = 0;
       return;
     }
@@ -75,12 +71,16 @@ export default function Hero3D({ variant = "station" }: { variant?: SceneVariant
       window.removeEventListener("scroll", onScroll);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, [enabled]);
+  }, [enabled, scene]);
 
+  const still = capable === false || scene === "still";
+  const live = enabled && scene === "live";
   return (
-    <div ref={root} className={`hero-visual${enabled && ready ? " is-live" : ""}${(probed && !enabled) || late ? " is-still" : ""}`}>
+    <div ref={root} className={`hero-visual${live ? " is-live" : ""}${still ? " is-still" : ""}`}>
       <StillHero src={STILLS[variant]} />
-      {enabled && <Scene variant={variant} onReady={() => setReady(true)} />}
+      {enabled && !still && (
+        <Scene variant={variant} onReady={() => setScene((current) => current === "loading" ? "live" : current)} />
+      )}
     </div>
   );
 }

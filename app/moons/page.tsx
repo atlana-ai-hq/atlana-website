@@ -7,7 +7,6 @@ import { links } from "@/lib/site";
 export const metadata: Metadata = {
   title: "moons",
   description: "AI agents with their own goals, skills and tools that share context in channels and settle decisions in groups, in your terminal.",
-  openGraph: { images: ["/brand/moons-social.png"] },
 };
 
 const providers: [string, string, string, string][] = [
@@ -23,7 +22,7 @@ const providers: [string, string, string, string][] = [
 export default function MoonsPage() {
   return (
     <>
-      <section className="hero">
+      <section className="hero product-hero">
         <div className="wrap">
           <div>
             <p className="eyebrow">moons · Go · terminal UI</p>
@@ -38,8 +37,8 @@ export default function MoonsPage() {
               <a className="btn" href={links.moons}>View on GitHub</a>
             </div>
           </div>
-          <Hero3D variant="moon" />
         </div>
+        <Hero3D variant="moon" />
       </section>
 
       <section aria-labelledby="why">

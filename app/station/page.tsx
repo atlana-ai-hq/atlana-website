@@ -7,7 +7,6 @@ import { ATLANA_VERSION, links } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Station",
   description: "One format for skills, rules, subagents, hooks and MCP servers, installed into every agent with a plan first.",
-  openGraph: { images: ["/brand/atlana-social.png"] },
 };
 
 const agents: [string, ...string[]][] = [
@@ -23,7 +22,7 @@ const agents: [string, ...string[]][] = [
 export default function StationPage() {
   return (
     <>
-      <section className="hero">
+      <section className="hero product-hero">
         <div className="wrap">
           <div>
             <p className="eyebrow">Station · Go CLI · {ATLANA_VERSION}</p>
@@ -37,8 +36,8 @@ export default function StationPage() {
               <a className="btn" href={links.atlana}>View on GitHub</a>
             </div>
           </div>
-          <Hero3D variant="station" />
         </div>
+        <Hero3D variant="station" />
       </section>
 
       <section aria-labelledby="how">
