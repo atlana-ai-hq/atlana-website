@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { links } from "@/lib/site";
 
@@ -5,7 +6,13 @@ export default function Footer() {
   return (
     <footer>
       <div className="wrap">
-        <p>Atlana is open source under the MIT license.</p>
+        <div>
+          <Link href="/" className="brand">
+            <Image src="/brand/org.svg" alt="" width={45} height={31} />
+            Atlana
+          </Link>
+          <p>Open source under the MIT license.</p>
+        </div>
         <ul aria-label="Footer">
           <li><Link href="/station">Station</Link></li>
           <li><Link href="/moons">moons</Link></li>

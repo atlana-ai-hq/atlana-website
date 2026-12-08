@@ -1,63 +1,81 @@
 import Image from "next/image";
 import Link from "next/link";
 import Code from "@/components/Code";
-import Hero3D from "@/components/Hero3D";
-import { ATLANA_VERSION, links } from "@/lib/site";
+import { ATLANA_VERSION } from "@/lib/site";
+
+const products = [
+  { href: "/station", icon: "station", name: "Station", description: "Install one pack across your agents." },
+  { href: "/moons", icon: "moons", name: "moons", description: "Run agents that share context." },
+  { href: "/constellations", icon: "constellations", name: "Constellations", description: "Find and share packs and moons." },
+];
 
 export default function Home() {
   return (
     <>
-      <section className="hero">
+      <section className="hero home-hero" aria-labelledby="home-title">
         <div className="wrap">
-          <div>
-            <p className="eyebrow">Open source · Go · MIT</p>
-            <h1>One station for all your AI agents.</h1>
+          <Image
+            className="home-hero-art"
+            src="/brand/stellar-hero.webp"
+            alt=""
+            width={1100}
+            height={1100}
+            unoptimized
+            preload
+          />
+          <div className="hero-content">
+            <p className="eyebrow">Open-source tools for AI agents</p>
+            <h1 id="home-title">One station.<br />Every agent.</h1>
             <p className="lead">
-              Write your skills, subagents, hooks and MCP servers once and install them into every agent.
-              Run focused agents that work together. Share both with your team.
+              Install the same skills and tools across your AI agents, run them together, and share your setup with your team.
             </p>
             <div className="actions">
-              <a className="btn primary" href="#start">Get started</a>
-              <a className="btn" href={links.org}>View on GitHub</a>
+              <a className="btn primary" href="#start">Get started <span aria-hidden="true">↗</span></a>
+              <a className="btn" href="#ecosystem">Explore the tools <span aria-hidden="true">↓</span></a>
             </div>
           </div>
-          <Hero3D variant="station" />
         </div>
       </section>
 
-      <section aria-labelledby="eco">
+      <section id="ecosystem" className="ecosystem" aria-label="Atlana ecosystem">
         <div className="wrap">
-          <p className="eyebrow">The ecosystem</p>
-          <h2 id="eco">Station, moons, and Constellations</h2>
-          <p className="lead">Three projects that fit together. Start with Station; add the others when you need them.</p>
-          <ul className="grid">
-            <li className="card">
-              <Image className="icon" src="/brand/station.svg" alt="" width={56} height={56} />
-              <h3><Link href="/station">Station</Link></h3>
-              <p>One format for skills, rules, subagents, hooks and MCP servers, installed into Claude Code, Cursor, Codex, Antigravity, OpenCode and more, with a plan first.</p>
-            </li>
-            <li className="card">
-              <Image className="icon" src="/brand/moons.svg" alt="" width={56} height={56} />
-              <h3><Link href="/moons">moons</Link></h3>
-              <p>AI agents that orbit your project. Each has its own goals, skills and tools; they share context in channels and settle decisions in groups.</p>
-            </li>
-            <li className="card">
-              <Image className="icon" src="/brand/constellations.svg" alt="" width={56} height={56} />
-              <h3><Link href="/constellations">Constellations</Link></h3>
-              <p>Shared catalogues of packs and moons. Search by name, install by name, or start a private catalogue for your team.</p>
-            </li>
+          <ul className="product-list">
+            {products.map((product) => (
+              <li key={product.href}>
+                <Link className="product-link" href={product.href}>
+                  <span className="product-icon">
+                    <Image src={`/brand/${product.icon}.svg`} alt="" width={32} height={32} />
+                  </span>
+                  <span>
+                    <strong>{product.name}</strong>
+                    <span className="product-description">{product.description}</span>
+                  </span>
+                  <span className="product-arrow" aria-hidden="true">↗</span>
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
       </section>
 
-      <section aria-labelledby="why">
+      <section className="home-overview" aria-labelledby="why">
         <div className="wrap">
-          <h2 id="why">Every agent wants the same things in a different place</h2>
-          <p className="lead">
-            A skill lives in <code>.claude/skills</code>, <code>.cursor/skills</code> and <code>.agents/skills</code>.
-            A subagent is Markdown in one agent and TOML in another. And when you ask one agent about the UI and
-            another about the code, you become the message bus between them. Atlana fixes both.
-          </p>
+          <Image
+            className="overview-art"
+            src="/brand/agent-modules.webp"
+            alt=""
+            width={1200}
+            height={676}
+            unoptimized
+          />
+          <div>
+            <p className="eyebrow">The ecosystem</p>
+            <h2 id="why">One setup that travels with you.</h2>
+            <p className="lead">
+              Claude Code, Cursor and Codex each store skills and subagents differently. Station translates your pack for each agent and previews what will change before it installs anything.
+            </p>
+            <Link href="/station" className="text-link">How Station works <span aria-hidden="true">↗</span></Link>
+          </div>
         </div>
       </section>
 
