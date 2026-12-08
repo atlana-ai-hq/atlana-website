@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { links } from "@/lib/site";
 
 const items = [
-  { href: "/atlana", label: "atlana" },
+  { href: "/station", label: "Station" },
   { href: "/moons", label: "moons" },
   { href: "/constellations", label: "Constellations" },
   { href: "/changelog", label: "Changelog" },

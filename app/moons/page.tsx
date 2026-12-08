@@ -129,7 +129,7 @@ moons login --api-key xai     # optional: anthropic, xai, openai, gemini or open
 moons new moon-dev --provider grok --purpose "Implements what the team agrees on." \\
   --task "Turn decisions into small, tested changes"
 moons validate                # every problem as file:field: message`}</Code>
-              <p className="muted"><code>moons new -h</code> lists every flag. <Link href="/atlana">atlana new moon</Link> takes the same flags and writes the same file.</p>
+              <p className="muted"><code>moons new -h</code> lists every flag. <Link href="/station">station new moon</Link> takes the same flags and writes the same file.</p>
             </li>
             <li>
               <h3>Open the TUI and start a group</h3>

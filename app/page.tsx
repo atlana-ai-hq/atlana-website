@@ -29,11 +29,11 @@ export default function Home() {
         <div className="wrap">
           <p className="eyebrow">The ecosystem</p>
           <h2 id="eco">One planet, its moons, and the constellations around them</h2>
-          <p className="lead">Three projects that fit together. Start with atlana; add the others when you need them.</p>
+          <p className="lead">Three projects that fit together. Start with Atlana Station; add the others when you need them.</p>
           <ul className="grid">
             <li className="card">
               <Image className="icon" src="/brand/planet.svg" alt="" width={56} height={56} />
-              <h3><Link href="/atlana">atlana</Link></h3>
+              <h3><Link href="/station">Atlana Station</Link></h3>
               <p>The planet. One format for skills, rules, subagents, hooks and MCP servers, installed into Claude Code, Cursor, Codex, Antigravity, OpenCode and more, with a plan first.</p>
             </li>
             <li className="card">
@@ -67,23 +67,23 @@ export default function Home() {
           <h2 id="start-h">From nothing to a pack in every agent</h2>
           <ol className="steps">
             <li>
-              <h3>Install atlana</h3>
-              <Code>{`go install github.com/atlana-ai-hq/atlana/cmd/atlana@latest
-atlana doctor  # the agents it found and what each supports`}</Code>
+              <h3>Install Station</h3>
+              <Code>{`go install github.com/atlana-ai-hq/atlana-station/cmd/station@latest
+station doctor  # the agents it found and what each supports`}</Code>
             </li>
             <li>
               <h3>Install a pack, plan first</h3>
-              <Code>{`atlana install github:atlana-ai-hq/atlana//packs/authoring@${ATLANA_VERSION} --dry-run
-atlana install github:atlana-ai-hq/atlana//packs/authoring@${ATLANA_VERSION}`}</Code>
-              <p className="muted">The authoring pack teaches your agent to create moons, skills and packs the atlana way.</p>
+              <Code>{`station install github:atlana-ai-hq/atlana-station//packs/authoring@${ATLANA_VERSION} --dry-run
+station install github:atlana-ai-hq/atlana-station//packs/authoring@${ATLANA_VERSION}`}</Code>
+              <p className="muted">The authoring pack teaches your agent to create moons, skills and packs the Atlana way.</p>
             </li>
             <li>
               <h3>Create a moon and run it</h3>
-              <Code>{`atlana new moon reviewer --provider claude --purpose "Reviews pull requests." \\
+              <Code>{`station new moon reviewer --provider claude --purpose "Reviews pull requests." \\
   --task "Check tests, error handling and naming"
-atlana moons  # opens moons, installed separately`}</Code>
+station moons  # opens moons, installed separately`}</Code>
               <p className="muted">
-                Next: <Link href="/atlana">all of atlana</Link> · <Link href="/moons">set up moons</Link> ·{" "}
+                Next: <Link href="/station">all of Station</Link> · <Link href="/moons">set up moons</Link> ·{" "}
                 <Link href="/constellations">share with your team</Link>
               </p>
             </li>
