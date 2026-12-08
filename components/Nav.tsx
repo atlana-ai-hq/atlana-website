@@ -19,7 +19,7 @@ export default function Nav() {
       <a className="skip" href="#main">Skip to content</a>
       <nav className="wrap" aria-label="Main">
         <Link href="/" className="brand">
-          <Image src="/brand/org.svg" alt="" width={48} height={32} priority />
+          <Image src="/brand/org.svg" alt="" width={45} height={31} />
           Atlana
         </Link>
         <ul>
@@ -30,8 +30,8 @@ export default function Nav() {
               </Link>
             </li>
           ))}
-          <li><a href={links.org}>GitHub</a></li>
         </ul>
+        <a className="btn nav-cta" href={links.org}>GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
   );
