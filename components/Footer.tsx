@@ -17,6 +17,7 @@ export default function Footer() {
           <li><Link href="/station">Station</Link></li>
           <li><Link href="/moons">Moons</Link></li>
           <li><Link href="/constellations">Constellations</Link></li>
+          <li><Link href="/basalto">Basalto</Link></li>
           <li><Link href="/changelog">Changelog</Link></li>
           <li><a href={links.atlanaSpec}>Spec</a></li>
           <li><a href={links.atlanaContributing}>Contributing</a></li>

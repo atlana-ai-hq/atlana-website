@@ -7,6 +7,7 @@ const products = [
   { href: "/station", icon: "station", name: "Station", description: "Install one pack across your agents." },
   { href: "/moons", icon: "moons", name: "moons", description: "Run agents that share context." },
   { href: "/constellations", icon: "constellations", name: "Constellations", description: "Find and share packs and moons." },
+  { href: "/basalto", icon: "basalto", name: "Basalto", description: "Give your agents memory of past sessions." },
 ];
 
 export default function Home() {

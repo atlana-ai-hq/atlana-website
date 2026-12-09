@@ -1,6 +1,7 @@
 // Links and versions used across the pages. Keep versions in step with the
 // latest releases: every command on the site must exist in them.
 export const ATLANA_VERSION = "v0.1.19";
+export const BASALTO_VERSION = "v0.1.0";
 
 export const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
@@ -22,6 +23,10 @@ export const links = {
   moonsGettingStarted: `${gh}/atlana-moons/blob/main/docs/getting-started.md`,
   moonsGettingStartedPt: `${gh}/atlana-moons/blob/main/docs/getting-started.pt-BR.md`,
   moonsManualTest: `${gh}/atlana-moons/blob/main/docs/manual-test.md`,
+  basalto: `${gh}/atlana-basalto`,
+  basaltoReleases: `${gh}/atlana-basalto/releases`,
+  basaltoAdrs: `${gh}/atlana-basalto/tree/main/docs/adr`,
+  basaltoEval: `${gh}/atlana-basalto/tree/main/eval`,
   constellations: `${gh}/constellations`,
   template: `${gh}/constellations-template`,
   website: `${gh}/atlana-website`,

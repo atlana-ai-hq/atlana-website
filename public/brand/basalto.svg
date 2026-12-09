@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440">
+ <defs>
+  <linearGradient id="l" x1="0" x2="1"><stop stop-color="#2a3350"/><stop offset="1" stop-color="#3b4a70"/></linearGradient>
+  <linearGradient id="m" x1="0" x2="1"><stop stop-color="#5d6f96"/><stop offset="1" stop-color="#4a5878"/></linearGradient>
+  <linearGradient id="r" x1="0" x2="1"><stop stop-color="#3b4a70"/><stop offset="1" stop-color="#232b45"/></linearGradient>
+  <radialGradient id="t" cx="0.4" cy="0.35" r="0.8"><stop stop-color="#eef2fa"/><stop offset="0.6" stop-color="#c9d4e8"/><stop offset="1" stop-color="#97a8c8"/></radialGradient>
+  <radialGradient id="g" cx="0.5" cy="0.3" r="0.6"><stop stop-color="#ffd98a" stop-opacity="0.3"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+ </defs>
+ <ellipse cx="220" cy="140" rx="200" ry="130" fill="url(#g)"/>
+ <g stroke="#1a2038" stroke-width="1.2" stroke-linejoin="round">
+  <path d="M190 95 L205 107 L205 369 L190 357Z" fill="url(#l)"/>
+  <path d="M205 107 L235 107 L235 369 L205 369Z" fill="url(#m)"/>
+  <path d="M235 107 L250 95 L250 357 L235 369Z" fill="url(#r)"/>
+  <path d="M190 95 L205 83 L235 83 L250 95 L235 107 L205 107Z" fill="url(#t)"/>
+  <path d="M145 125 L160 137 L160 370 L145 358Z" fill="url(#l)"/>
+  <path d="M160 137 L190 137 L190 370 L160 370Z" fill="url(#m)"/>
+  <path d="M190 137 L205 125 L205 358 L190 370Z" fill="url(#r)"/>
+  <path d="M145 125 L160 113 L190 113 L205 125 L190 137 L160 137Z" fill="url(#t)"/>
+  <path d="M235 140 L250 152 L250 370 L235 358Z" fill="url(#l)"/>
+  <path d="M250 152 L280 152 L280 370 L250 370Z" fill="url(#m)"/>
+  <path d="M280 152 L295 140 L295 358 L280 370Z" fill="url(#r)"/>
+  <path d="M235 140 L250 128 L280 128 L295 140 L280 152 L250 152Z" fill="url(#t)"/>
+  <path d="M100 170 L115 182 L115 372 L100 360Z" fill="url(#l)"/>
+  <path d="M115 182 L145 182 L145 372 L115 372Z" fill="url(#m)"/>
+  <path d="M145 182 L160 170 L160 360 L145 372Z" fill="url(#r)"/>
+  <path d="M100 170 L115 158 L145 158 L160 170 L145 182 L115 182Z" fill="url(#t)"/>
+  <path d="M280 185 L295 197 L295 372 L280 360Z" fill="url(#l)"/>
+  <path d="M295 197 L325 197 L325 372 L295 372Z" fill="url(#m)"/>
+  <path d="M325 197 L340 185 L340 360 L325 372Z" fill="url(#r)"/>
+  <path d="M280 185 L295 173 L325 173 L340 185 L325 197 L295 197Z" fill="url(#t)"/>
+  <path d="M260 224 L275 236 L275 386 L260 374Z" fill="url(#l)"/>
+  <path d="M275 236 L305 236 L305 386 L275 386Z" fill="url(#m)"/>
+  <path d="M305 236 L320 224 L320 374 L305 386Z" fill="url(#r)"/>
+  <path d="M260 224 L275 212 L305 212 L320 224 L305 236 L275 236Z" fill="url(#t)"/>
+  <path d="M120 218 L135 230 L135 390 L120 378Z" fill="url(#l)"/>
+  <path d="M135 230 L165 230 L165 390 L135 390Z" fill="url(#m)"/>
+  <path d="M165 230 L180 218 L180 378 L165 390Z" fill="url(#r)"/>
+  <path d="M120 218 L135 206 L165 206 L180 218 L165 230 L135 230Z" fill="url(#t)"/>
+  <path d="M190 200 L205 212 L205 392 L190 380Z" fill="url(#l)"/>
+  <path d="M205 212 L235 212 L235 392 L205 392Z" fill="url(#m)"/>
+  <path d="M235 212 L250 200 L250 380 L235 392Z" fill="url(#r)"/>
+  <path d="M190 200 L205 188 L235 188 L250 200 L235 212 L205 212Z" fill="url(#t)"/>
+ </g>
+</svg>
