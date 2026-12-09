@@ -8,6 +8,7 @@ import Moons from "./Moons";
 import Starfield from "./Starfield";
 import MoonBody from "./MoonBody";
 import StarCluster from "./StarCluster";
+import BasaltColumns from "./BasaltColumns";
 import { heroScroll } from "./scroll";
 import type { SceneVariant } from "./variant";
 
@@ -48,8 +49,9 @@ function Parallax({ variant, onReady }: { variant: SceneVariant; onReady?: () =>
           {variant === "station" && <Station />}
           {variant === "moon" && <MoonBody />}
           {variant === "stars" && <StarCluster />}
+          {variant === "basalt" && <BasaltColumns />}
         </group>
-        {variant !== "stars" && <group ref={moons}><Moons /></group>}
+        {(variant === "station" || variant === "moon") && <group ref={moons}><Moons /></group>}
       </group>
     </>
   );

@@ -9,6 +9,7 @@ const items = [
   { href: "/station", label: "Station" },
   { href: "/moons", label: "Moons" },
   { href: "/constellations", label: "Constellations" },
+  { href: "/basalto", label: "Basalto" },
   { href: "/changelog", label: "Changelog" },
 ];
 

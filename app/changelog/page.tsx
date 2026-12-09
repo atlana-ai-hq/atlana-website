@@ -6,7 +6,7 @@ import { tryChangelog } from "@/lib/github";
 
 export const metadata: Metadata = {
   title: "Changelog",
-  description: "What changed in Station, moons and Constellations, from their GitHub releases and merged pull requests.",
+  description: "What changed in Station, moons, Constellations and Basalto, from their GitHub releases and merged pull requests.",
 };
 
 export default async function ChangelogPage() {
